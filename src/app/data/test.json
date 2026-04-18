@@ -1,0 +1,5 @@
+{"record_id": 1, "title": "Python Developer", "description": "Очень крутая должность", "company": "Арасака", "created_at": "11:12 01.02.2025", "tags": ["python", "backend"], "salary": 150000}
+{"record_id": 2, "title": "Senior Python Developer", "description": "Ищем опытного разработчика для сложных задач", "company": "Яндекс", "created_at": "09:30 05.03.2025", "tags": ["python", "backend", "postgresql"], "salary": 250000}
+{"record_id": 3, "title": "Python Backend Developer", "description": "Работа над высоконагруженными сервисами", "company": "Тинькофф", "created_at": "14:45 12.04.2025", "tags": ["python", "fastapi", "docker"], "salary": 200000}
+{"record_id": 4, "title": "Data Engineer (Python)", "description": "Построение пайплайнов данных", "company": "Ozon", "created_at": "08:20 23.05.2025", "tags": ["python", "sql", "airflow"], "salary": 220000}
+{"record_id": 5, "title": "Fullstack Python Developer", "description": "Разработка веб-приложений на Django и React", "company": "Авито", "created_at": "17:50 18.06.2025", "tags": ["python", "django", "javascript"], "salary": 180000}
