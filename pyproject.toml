@@ -5,6 +5,14 @@ description = "Project laba"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "aiofiles>=25.1.0",
+    "aiogram>=3.28.2",
+    "aiohttp>=3.13.5",
+    "aiohttp-socks>=0.11.0",
+    "asyncio>=4.0.0",
+    "dotenv>=0.9.9",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
     "requests>=2.33.1",
 ]
 
@@ -39,3 +47,8 @@ fixable = ["ALL"]
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+testpaths = ["tests"]

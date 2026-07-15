@@ -1,38 +1,48 @@
-"""Главный класс приложения, координирующий работу компонентов."""
+import time
 
 from app.services.base_processor import BaseProcessor
 from app.sources.base_source import BaseDataSource
+from app.managers.async_manager import BaseTaskManager
+
 
 
 class Application:
-    """
-    Главное приложение, управляющее конвейером обработки данных.
-
-    Координирует работу источников данных и обработчиков.
-    """
-
-    def __init__(self, sources: list[BaseDataSource], processor: BaseProcessor):
-
+    def __init__(
+        self,
+        sources: list[BaseDataSource],
+        #processor: BaseProcessor,
+        task_manager: BaseTaskManager
+    ):
         self.sources = sources
-        self.processor = processor
+        #self.processor = processor
+        self.task_manager = task_manager
+    
+
+    async def combined_stream(self):
+        for source in self.sources:
+            async for vacancy in source.get_data_async():
+                yield vacancy
 
 
-    def run(self):
-        def combined_stream(sources):
-            for source in sources:
-                yield from source.get_data()
+    async def run_async(self):
+        print(f"Запустился run в режиме {self.task_manager.execution_mode}")
+        start = time.time()
 
-        """Запускает основной конвейер обработки данных."""
-        all_vacancies_stream = combined_stream(self.sources)
+        combined_stream_data = self.combined_stream()
 
-        processed_vacancies_stream = self.processor.process(all_vacancies_stream)
+        processed_stream = self.task_manager.stream_process(combined_stream_data)
 
         source_count_el = {}
 
-        for vacancy in processed_vacancies_stream:
+        async for vacancy in processed_stream:
             print(vacancy)
-            source_count_el[vacancy.source_name] = source_count_el.get(vacancy.source_name, 0) + 1
+            source_count_el[vacancy.source_name] = (
+                source_count_el.get(vacancy.source_name, 0) + 1
+            )
 
         print("\nСтатистика по количеству записей по источникам:")
         for source_name, count in source_count_el.items():
             print(f"{source_name}: {count}")
+
+        end = time.time()
+        print(f"\n Время выполнения {self.task_manager.execution_mode}: {end - start:.4f} сек")

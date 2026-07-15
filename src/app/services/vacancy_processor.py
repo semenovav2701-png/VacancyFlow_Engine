@@ -1,5 +1,8 @@
 """Сервисы для обработки вакансий."""
 
+import time
+import asyncio
+
 from abc import ABC, abstractmethod
 
 from app.models.vacancy import NormalizedVacancy, Vacancy
@@ -14,6 +17,20 @@ class ProcessingStrategy(ABC):
 class NormalizeStrategy(ProcessingStrategy):
     def process(self, vacancies):
         for vacancy in vacancies:
+            time.sleep(0.01)
+            normalized = NormalizedVacancy(vacancy)
+            if normalized.is_valid:
+                yield normalized
+    
+    def single_process(self, vacancy):
+        time.sleep(0.01)
+        normalized = NormalizedVacancy(vacancy)
+        if normalized.is_valid:
+            return normalized
+
+    async def process_async(self, vacancies):
+        async for vacancy in vacancies:
+            await asyncio.sleep(0.01)
             normalized = NormalizedVacancy(vacancy)
             if normalized.is_valid:
                 yield normalized
@@ -21,6 +38,18 @@ class NormalizeStrategy(ProcessingStrategy):
 class FilterStrategy(ProcessingStrategy):
     def process(self, vacancies):
         for vacancy in vacancies:
+            time.sleep(0.01)
+            if vacancy.salary and vacancy.salary >= 1000:
+                yield vacancy
+    
+    def single_process(self, vacancy):
+        time.sleep(0.01)
+        if vacancy.salary and vacancy.salary >= 1000:
+            return vacancy
+    
+    async def process_async(self, vacancies):
+        async for vacancy in vacancies:
+            await asyncio.sleep(0.01)
             if vacancy.salary and vacancy.salary >= 1000:
                 yield vacancy
 
@@ -44,10 +73,15 @@ class FilterStrategy(ProcessingStrategy):
 
 
 class VacancyProcessor:
-    """Обработчик вакансий, выполняющий нормализацию и фильтрацию и сбор статистики."""
-
     def __init__(self, strategy: ProcessingStrategy):
         self.strategy = strategy
 
     def process(self, vacancies):
         return self.strategy.process(vacancies)
+    
+    def single_process(self, vacancy):
+        return self.strategy.single_process(vacancy)
+
+    async def process_async(self, vacancies):
+        async for item in self.strategy.process_async(vacancies):
+            yield item

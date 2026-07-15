@@ -2,8 +2,6 @@
 
 from abc import ABC, abstractmethod
 
-from app.models.base_record import BaseRecord
-
 
 class BaseDataSource(ABC):
     """
@@ -16,4 +14,8 @@ class BaseDataSource(ABC):
 
     @abstractmethod
     def get_data(self):
+        pass
+    
+    @abstractmethod
+    def get_data_async(self):
         pass
